@@ -1,0 +1,85 @@
+:root {
+  --bg: #170f26;        /* latar halaman */
+  --kartu: #241838;     /* latar kartu */
+  --garis: #3d2b5e;     /* border */
+  --teks: #f0e9fb;      /* teks utama */
+  --redup: #a99bc4;     /* teks sekunder */
+  --aksen: #a78bfa;     /* warna aksen ungu */
+}
+
+/* Mode terang: dipasang lewat atribut data-tema pada tag html */
+:root[data-tema="terang"] {
+  --bg: #f6f2fc;
+  --kartu: #ffffff;
+  --garis: #ddd1ef;
+  --teks: #2a1f3d;
+  --redup: #6b5f80;
+  --aksen: #7c3aed;
+}
+
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--teks);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  transition: background .3s, color .3s;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--garis);
+}
+.topbar h1 { margin: 0; font-size: 24px; }
+.sub { margin: 4px 0 0; color: var(--redup); font-size: 14px; }
+.kanan { display: flex; align-items: center; gap: 16px; }
+.jam { text-align: right; }
+#jam { font-size: 22px; font-weight: 700; color: var(--aksen); font-variant-numeric: tabular-nums; }
+#tanggal { font-size: 12px; color: var(--redup); }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  color: var(--teks);
+  background: var(--kartu);
+  border: 1px solid var(--aksen);
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+button:hover { background: var(--aksen); color: #fff; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.kartu {
+  background: var(--kartu);
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  padding: 16px;
+}
+.kartu h2 { margin: 0 0 12px; font-size: 16px; color: var(--aksen); }
+.kartu dl { margin: 0; }
+.kartu dt { font-size: 12px; color: var(--redup); margin-top: 8px; }
+.kartu dd { margin: 0; word-break: break-word; }
+
+footer { text-align: center; padding: 24px; color: var(--redup); font-size: 13px; }
+
+@media (max-width: 520px) {
+  .topbar { padding: 16px; }
+  .jam { text-align: left; }
+}
+
+img{ display: block; margin: auto; object-fit: cover; object-position: center; width: 200px; height: 200px; border: 2px solid black; border-radius: 50%}
